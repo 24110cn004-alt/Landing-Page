@@ -1,0 +1,116 @@
+<body>
+
+
+  <header>
+    <nav id="navbar" class="navbar">
+      <div class="logo">FrostBrew Coffee</div>
+
+      <ul id="navLinks" class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Flavours</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div id="menuToggle" class="menu-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+  
+    <section id="home">
+      <h1>Chill With Cold Coffee</h1>
+      <p>
+        Refresh your day with barista-crafted cold coffee, brewed slow and served ice-cold
+        for the perfect balance of bold flavour and creamy smoothness.
+      </p>
+      <button class="btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+        Explore Flavours
+      </button>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">Why FrostBrew?</h2>
+      <p class="section-text">
+        FrostBrew uses 100% arabica beans, cold-brewed for hours to unlock natural sweetness,
+        then blended with fresh milk and premium syrups for a smooth, low-acid sip.
+      </p>
+    </section>
+
+    <section id="menu">
+      <h2 class="section-title">Signature Cold Coffee</h2>
+      <p class="section-text">
+        Choose from our most-loved flavours, crafted to beat the heat and keep you energized.
+      </p>
+
+      <div style="margin-top: 24px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+        <div style="background:#020617;border-radius:12px;padding:16px;border:1px solid #111827;">
+          <h3>Classic Iced Latte</h3>
+          <p style="color:#d1d5db;margin-top:6px;">
+            Smooth espresso over ice with chilled milk for the pure coffee lover.
+          </p>
+        </div>
+        <div style="background:#020617;border-radius:12px;padding:16px;border:1px solid #111827;">
+          <h3>Mocha Chill</h3>
+          <p style="color:#d1d5db;margin-top:6px;">
+            Rich chocolate blended with cold brew and milk, topped with cocoa dust.
+          </p>
+        </div>
+        <div style="background:#020617;border-radius:12px;padding:16px;border:1px solid #111827;">
+          <h3>Caramel Frappe</h3>
+          <p style="color:#d1d5db;margin-top:6px;">
+            Frosty caramel coffee with whipped cream and a buttery caramel drizzle.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Get Your Brew</h2>
+      <p class="section-text">
+        Visit our café, order online, or partner with us for events and office catering.
+        Drop your details and we will reach out.
+      </p>
+
+      <form style="margin-top:18px;max-width:420px;display:flex;flex-direction:column;gap:10px;">
+        <input type="text" placeholder="Your Name" required
+               style="padding:10px;border-radius:8px;border:none;outline:none;background:#020617;color:#f9fafb;border:1px solid #111827;">
+        <input type="email" placeholder="Email" required
+               style="padding:10px;border-radius:8px;border:none;outline:none;background:#020617;color:#f9fafb;border:1px solid #111827;">
+        <textarea rows="3" placeholder="Your message or order details"
+                  style="padding:10px;border-radius:8px;border:none;outline:none;background:#020617;color:#f9fafb;border:1px solid #111827;"></textarea>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+ 
+  <script>
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 80) {
+        navbar.classList.add("navbar-scrolled");
+      } else {
+        navbar.classList.remove("navbar-scrolled");
+      }
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+  </script>
+</body>
